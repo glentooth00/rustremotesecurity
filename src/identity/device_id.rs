@@ -19,17 +19,19 @@ impl DeviceIdentity {
     }
 }
 
-fn identity_path() -> Result<PathBuf> {
-    let local_app_data = std::env::var_os("LOCALAPPDATA")
-        .context("LOCALAPPDATA environment variable not found")?;
 
-    let directory = PathBuf::from(local_app_data)
+fn identity_path() -> Result<PathBuf> {
+    let program_data = std::env::var_os("PROGRAMDATA")
+        .context("PROGRAMDATA environment variable not found")?;
+
+    let directory = PathBuf::from(program_data)
         .join("RustRemoteSecurity");
 
     fs::create_dir_all(&directory)?;
 
     Ok(directory.join("agent.json"))
 }
+
 
 pub fn load_or_create_identity() -> Result<DeviceIdentity> {
     let path = identity_path()?;
